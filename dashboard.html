@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kommentar-Beweise Assistent</title>
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <p class="eyebrow">Kommentar-Beweise Assistent</p>
+          <h1>Strafanzeige Schritt für Schritt vorbereiten</h1>
+        </div>
+        <span class="local-badge">Lokal gespeichert</span>
+      </div>
+    </header>
+
+    <div class="safety-notice">
+      Bei unmittelbarer Gefahr: <strong>110</strong>. Die ChatGPT-Antwort ist nur eine Vorprüfung und kein Rechtsgutachten.
+    </div>
+
+    <main class="app-shell">
+      <section class="case-switcher panel">
+        <label for="case-select">Aktueller Fall</label>
+        <select id="case-select"></select>
+        <p id="case-summary" class="case-summary"></p>
+        <button id="delete-case" class="text-danger" type="button">Diesen Fall löschen</button>
+      </section>
+
+      <section id="empty-state" class="panel empty-state">
+        <div class="empty-icon">1</div>
+        <h2>Zuerst einen Kommentar sichern</h2>
+        <p>Öffnen Sie Instagram, Facebook oder TikTok, klicken Sie auf das Erweiterungssymbol und wählen Sie „Kommentar auswählen“.</p>
+      </section>
+
+      <div id="case-content" hidden>
+        <nav class="stepper" aria-label="Arbeitsschritte">
+          <button id="step-button-1" class="step-button" data-step="1" type="button"><span>1</span><b>Beweise</b></button>
+          <button id="step-button-2" class="step-button" data-step="2" type="button"><span>2</span><b>Kontext</b></button>
+          <button id="step-button-3" class="step-button" data-step="3" type="button"><span>3</span><b>ChatGPT</b></button>
+          <button id="step-button-4" class="step-button" data-step="4" type="button"><span>4</span><b>Anzeige</b></button>
+        </nav>
+
+        <section id="step-panel-1" class="panel wizard-step" data-step="1">
+          <div class="step-heading">
+            <span class="step-number">1</span>
+            <div>
+              <p id="case-platform" class="eyebrow"></p>
+              <h2 id="case-title">Beweise kontrollieren</h2>
+              <p id="case-id" class="mono"></p>
+            </div>
+          </div>
+
+          <div class="instruction-card">
+            <div>
+              <h3>Profil des Verfassers sichern</h3>
+              <p>Ein Profilfoto kann erst erstellt werden, wenn die Profilseite sichtbar geöffnet ist. Öffnen Sie sie mit der Schaltfläche unten. Klicken Sie dort erneut auf das Erweiterungssymbol und wählen Sie „Diese Profilseite fotografieren“.</p>
+            </div>
+            <label>Erkannter oder manuell eingefügter Profil-Link
+              <input id="case-profile-url" type="url" placeholder="https://…">
+            </label>
+            <div class="button-row">
+              <button id="save-profile-url" class="button quiet" type="button">Profil-Link speichern</button>
+              <button id="open-profile" class="button secondary" type="button">Profil öffnen</button>
+            </div>
+            <p id="profile-status" class="status-line" role="status"></p>
+          </div>
+
+          <div id="evidence-grid" class="evidence-grid"></div>
+
+          <div class="step-actions end">
+            <button id="step1-next" class="button primary" type="button">Weiter zum Kontext →</button>
+          </div>
+        </section>
+
+        <section id="step-panel-2" class="panel wizard-step" data-step="2" hidden>
+          <div class="step-heading">
+            <span class="step-number">2</span>
+            <div>
+              <h2>Kommentar prüfen und Kontext auswählen</h2>
+              <p class="helper">Sie müssen keinen Kontexttext schreiben. Wählen Sie nur die passenden Angaben aus.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <label>Benutzername / Profilname<input id="case-username"></label>
+            <label>Datum des Kommentars, falls sichtbar<input id="case-comment-date" placeholder="25.08.2026, 14:30 Uhr"></label>
+            <label class="full-row">Genauer Wortlaut des Kommentars<textarea id="case-comment-text" rows="6"></textarea></label>
+            <fieldset class="full-row choice-fieldset">
+              <legend>Worum ging es in Ihrer Veröffentlichung?</legend>
+              <label class="boolean-field"><input id="context-israel" type="checkbox"> Israel</label>
+              <label class="boolean-field"><input id="context-traditions" type="checkbox"> Jüdische Traditionen und Feiertage</label>
+              <label class="boolean-field"><input id="context-culture" type="checkbox"> Jüdische Kultur</label>
+              <label class="boolean-field"><input id="context-history" type="checkbox"> Jüdische Geschichte</label>
+              <label class="boolean-field"><input id="context-religion" type="checkbox"> Judentum und religiöses Leben</label>
+              <label class="boolean-field"><input id="context-antisemitism" type="checkbox"> Antisemitismus, Schoah oder Erinnerungskultur</label>
+            </fieldset>
+            <div class="full-row context-identity">
+              <label class="boolean-field"><input id="case-rabbi-context" type="checkbox" checked> In den Entwurf aufnehmen: „Ich bin Rabbiner und vermittle auf der Plattform Wissen über das Judentum sowie über jüdische Kultur und Geschichte.“</label>
+              <label>Plattform für diese Beschreibung
+                <select id="case-context-platform">
+                  <option>Instagram</option>
+                  <option>Facebook</option>
+                  <option>TikTok</option>
+                </select>
+              </label>
+            </div>
+            <label class="full-row boolean-field"><input id="case-directed" type="checkbox"> Der Kommentar ist eindeutig an mich gerichtet und nicht nur allgemein unter meiner Veröffentlichung erschienen.</label>
+            <label class="full-row boolean-field research-choice"><input id="case-public-research" type="checkbox" checked> ChatGPT soll öffentlich zugängliche Angaben zum Profil suchen und nur mit überprüfbaren Quellen-URLs in den Anzeigeentwurf aufnehmen. Keine privaten Kontaktdaten oder Identitätsspekulationen.</label>
+            <label class="full-row">Öffentlich sichtbare Profilangaben<textarea id="case-profile-details" rows="3" placeholder="Anzeigename, Biografie, öffentliche Links oder weitere sichtbare Angaben"></textarea></label>
+          </div>
+
+          <details class="optional-fields">
+            <summary>Optionale Plattformangaben</summary>
+            <div class="field-grid compact-fields">
+              <label>Meldenummer bei der Plattform<input id="case-platform-report"></label>
+              <label>Konto- oder Kommentar-ID<input id="case-platform-id"></label>
+            </div>
+          </details>
+
+          <p id="save-state" class="status-line" role="status"></p>
+          <div class="step-actions">
+            <button class="button quiet step-back" data-target-step="1" type="button">← Zurück</button>
+            <button id="save-case-next" class="button primary" type="button">Speichern und ChatGPT fragen →</button>
+          </div>
+        </section>
+
+        <section id="step-panel-3" class="panel wizard-step" data-step="3" hidden>
+          <div class="step-heading">
+            <span class="step-number">3</span>
+            <div>
+              <h2>ChatGPT manuell fragen</h2>
+              <p class="helper">Die Erweiterung greift nicht auf Ihr ChatGPT-Konto zu. Sie entscheiden selbst, ob und wann Sie den vorbereiteten Text in ChatGPT senden.</p>
+            </div>
+          </div>
+
+          <ol class="manual-flow">
+            <li>
+              <div>
+                <strong>Anfrage kopieren und ChatGPT öffnen</strong>
+                <p>Übertragen werden erst durch Ihr Einfügen: Kommentartext, Kontext, Plattform, Benutzername sowie sichtbare Profil- und Linkangaben. Ihre persönlichen Kontaktdaten werden nicht in die Anfrage aufgenommen.</p>
+              </div>
+              <button id="copy-chatgpt-prompt" class="button chatgpt" type="button">Anfrage kopieren und ChatGPT öffnen</button>
+            </li>
+            <li>
+              <div>
+                <strong>Antwort aus ChatGPT kopieren</strong>
+                <p>Kopieren Sie die gesamte Antwort und fügen Sie sie hier ein. Normale Antwort, Markdown oder JSON werden akzeptiert.</p>
+              </div>
+              <textarea id="chatgpt-response" rows="10" placeholder="Gesamte Antwort aus ChatGPT hier einfügen …"></textarea>
+            </li>
+            <li>
+              <div>
+                <strong>Antwort übernehmen</strong>
+                <p>Das Ergebnis wird als abgeleitete Vorprüfung gespeichert, niemals als Beweis oder feststehende Rechtsbewertung.</p>
+              </div>
+              <button id="import-chatgpt-response" class="button primary" type="button">Antwort übernehmen und Anzeige erstellen</button>
+            </li>
+          </ol>
+
+          <p id="chatgpt-status" class="status-line" role="status"></p>
+          <div id="manual-result" class="manual-result" hidden>
+            <span id="manual-status" class="result-badge"></span>
+            <h3>Vorläufige Einschätzung</h3>
+            <p id="manual-assessment"></p>
+            <div id="manual-laws"></div>
+            <div id="manual-public-info"></div>
+            <div id="manual-sources"></div>
+            <div id="manual-missing"></div>
+          </div>
+
+          <div class="step-actions">
+            <button class="button quiet step-back" data-target-step="2" type="button">← Zurück</button>
+            <button id="step3-next" class="button primary" type="button" disabled>Anzeige prüfen →</button>
+          </div>
+        </section>
+
+        <section id="step-panel-4" class="panel wizard-step" data-step="4" hidden>
+          <div class="step-heading">
+            <span class="step-number">4</span>
+            <div>
+              <h2>Strafanzeige prüfen und Unterlagen herunterladen</h2>
+              <p class="helper">Ergänzen Sie Ihre Angaben und prüfen Sie jeden Satz. Der Text wird nicht automatisch an Polizei oder Staatsanwaltschaft gesendet.</p>
+            </div>
+          </div>
+
+          <details class="reporter-details" open>
+            <summary>Ihre Angaben für den Entwurf</summary>
+            <div class="field-grid compact-fields">
+              <label>Vor- und Nachname<input id="reporter-name" autocomplete="name"></label>
+              <label>Geburtsdatum<input id="reporter-birthdate" type="date"></label>
+              <label class="full-row">Anschrift<textarea id="reporter-address" rows="2" autocomplete="street-address"></textarea></label>
+              <label>E-Mail<input id="reporter-email" type="email" autocomplete="email"></label>
+              <label>Telefon<input id="reporter-phone" type="tel" autocomplete="tel"></label>
+            </div>
+            <button id="save-reporter" class="button quiet" type="button">Angaben speichern und Entwurf aktualisieren</button>
+          </details>
+
+          <label class="draft-label">Entwurf der Strafanzeige
+            <textarea id="anzeige-draft" rows="26" spellcheck="false"></textarea>
+          </label>
+          <p id="draft-status" class="status-line" role="status"></p>
+
+          <div class="final-actions">
+            <button id="save-draft" class="button quiet" type="button">Bearbeiteten Entwurf speichern</button>
+            <button id="copy-draft" class="button quiet" type="button">Text kopieren</button>
+            <button id="export-case" class="button primary" type="button">Alle Unterlagen als ZIP herunterladen</button>
+          </div>
+
+          <div id="export-readiness" class="readiness"></div>
+          <a class="online-link" href="https://portal.onlinewache.polizei.de/de/bw/hass/" target="_blank" rel="noreferrer">Danach: Onlinewache Baden-Württemberg öffnen →</a>
+
+          <div class="step-actions">
+            <button class="button quiet step-back" data-target-step="3" type="button">← Zurück</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <button id="clear-all" class="text-danger" type="button">Alle lokalen Daten löschen</button>
+      <span>Version 0.4 – Chrome · vereinfachter ChatGPT-Modus</span>
+    </footer>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

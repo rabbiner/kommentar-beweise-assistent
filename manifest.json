@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Kommentar-Beweise Assistent",
+  "version": "0.4.0",
+  "description": "Lokale Beweissicherung und Vorbereitung einer Strafanzeige bei Hasskommentaren.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0HQlYR60dDuOrtarcsJ0yOqgv4Swm72w6IAdELKc6NqUrMwtlF6xEIeYwOz3mTg86FDup9jHsDa5/dqRNsWbQbwCibFVlj62PJ/wRHX9Kv70XLkhmoFmRZgdxmtk/xls3wCuDcC7fxV56+NnvS4jlVgX27RZZvGnpmGHw7OZjvOU095USpiQ06nV0gvfpxH8AGxYPWjNLwyB0k3OylnFBAA9xVtc1Axl5yYjVLlzobgleog6AwhrQ9ncNN644OST6/fx02BbKZUbbaqwylyKYOSLqSpJP4b3CuNW2EP5a/SxuZ3B4gD8pMzN7jZ+Y8684JQgDwzu1znjnIcbxQezRwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "unlimitedStorage"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Kommentar sichern",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "dashboard.html",
+    "open_in_tab": true
+  }
+}

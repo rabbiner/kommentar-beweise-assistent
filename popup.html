@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kommentar-Beweise sichern</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <div class="brand-row">
+        <span class="mark" aria-hidden="true">K</span>
+        <div>
+          <h1>Beweis sichern</h1>
+          <p id="platform">Geöffnete Seite wird geprüft…</p>
+        </div>
+      </div>
+
+      <section class="steps">
+        <button id="select-comment" class="primary">
+          <span>1</span>
+          Kommentar auswählen
+        </button>
+
+        <label for="case-select">Aktuelles Dossier</label>
+        <select id="case-select" aria-label="Aktuelles Dossier"></select>
+
+        <button id="capture-profile" class="secondary">
+          <span>2</span>
+          Diese Profilseite fotografieren
+        </button>
+        <p class="step-hint">Öffnen Sie zuerst das Profil des Verfassers. Die Veröffentlichung selbst ist kein Profil-Screenshot.</p>
+      </section>
+
+      <p id="status" role="status"></p>
+
+      <button id="open-dashboard" class="link-button">Dossier schrittweise fertigstellen →</button>
+      <p class="privacy">Die Daten bleiben lokal, bis Sie eine Übermittlung oder einen Export ausdrücklich auslösen.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
